@@ -1,0 +1,1 @@
+{"superseded": [{"record": "extension-validation.json", "superseded_by": "amendment-2-validation.json", "amendment": "AMENDMENT-2.md", "reason": "one planted corruption (arm swap on unit 7) was a no-op because both arms were identical on that unit; all 29 data checks passed in both records"}]}

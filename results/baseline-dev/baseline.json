@@ -1,0 +1,58 @@
+{
+ "wine": {
+  "n": 178,
+  "classes": 3,
+  "dp_nmi_mean": 0.5601542069061589,
+  "km_nmi_mean": 0.8731008730539885,
+  "dp_k_mean": 3.6
+ },
+ "iris": {
+  "n": 150,
+  "classes": 3,
+  "dp_nmi_mean": 0.6566181376939776,
+  "km_nmi_mean": 0.6515257100797927,
+  "dp_k_mean": 3.0
+ },
+ "pima": {
+  "n": 768,
+  "classes": 2,
+  "dp_nmi_mean": 0.08965110215180035,
+  "km_nmi_mean": 0.1052942722137512,
+  "dp_k_mean": 3.8
+ },
+ "soybean": {
+  "n": 47,
+  "classes": 4,
+  "dp_nmi_mean": 0.794775844186159,
+  "km_nmi_mean": 0.9414777124196247,
+  "dp_k_mean": 4.3
+ },
+ "car": {
+  "n": 1728,
+  "classes": 4,
+  "dp_nmi_mean": 0.10203220267905715,
+  "km_nmi_mean": 0.10899490524024742,
+  "dp_k_mean": 6.7
+ },
+ "balance": {
+  "n": 625,
+  "classes": 3,
+  "dp_nmi_mean": 0.14399219986471207,
+  "km_nmi_mean": 0.09511876603222717,
+  "dp_k_mean": 4.1
+ },
+ "breast_cancer": {
+  "n": 286,
+  "classes": 2,
+  "dp_nmi_mean": 0.020781398287104662,
+  "km_nmi_mean": 0.028445652166206613,
+  "dp_k_mean": 2.3
+ },
+ "vehicle": {
+  "n": 846,
+  "classes": 4,
+  "dp_nmi_mean": 0.14133123990155771,
+  "km_nmi_mean": 0.10488042667066086,
+  "dp_k_mean": 4.0
+ }
+}

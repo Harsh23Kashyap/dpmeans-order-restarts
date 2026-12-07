@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/dpmeans-iris-split-101.json"
+exit 0
+export check PASS
+

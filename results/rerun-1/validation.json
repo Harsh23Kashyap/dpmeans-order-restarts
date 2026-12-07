@@ -1,0 +1,203 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/rerun-1/extension.json": "c95c558951e08e4b429194afb88a02c4f3f0ae2b40c26fb0103cdbab928b8c44",
+  "results/rerun-1/progress.jsonl": "be08e5a1a768aed214881cfc37446a52efaa5df69b24764407aebe12cf279266",
+  "results/rerun-1/analysis.json": "139b202ad9ad9ef27d245bdd183e6f441d1bfe03694c85025e0aa3bd942286fe"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "restarts equal 10",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "eval seeds are 100 to 119",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "160 units",
+   "ok": true,
+   "detail": "160 of 160"
+  },
+  {
+   "name": "membership: each set and evaluation seed exactly once, no development seed",
+   "ok": true,
+   "detail": "160 of 160 expected keys, 0 duplicates"
+  },
+  {
+   "name": "order: sets in contiguous blocks, seeds ascending within each",
+   "ok": true,
+   "detail": "wine,iris,pima,soybean,car,balance,breast_cancer,vehicle"
+  },
+  {
+   "name": "progress.jsonl matches extension.json unit by unit, in order",
+   "ok": true,
+   "detail": "160 progress lines"
+  },
+  {
+   "name": "all NMI values in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "best-of-10 objective at or below the single-order objective (control is one of the 10)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "equal objectives imply equal NMI and cluster count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cluster counts are positive integers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "passes within 1 to 100",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "lambda positive",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary estimate matches analysis.json exactly (1e-12)",
+   "ok": true,
+   "detail": "recomputed 0.0027116312, reported 0.0027116312"
+  },
+  {
+   "name": "per-set mean difference balance",
+   "ok": true,
+   "detail": "0.0022503313"
+  },
+  {
+   "name": "per-set mean difference breast_cancer",
+   "ok": true,
+   "detail": "-0.0069851614"
+  },
+  {
+   "name": "per-set mean difference car",
+   "ok": true,
+   "detail": "0.0104739561"
+  },
+  {
+   "name": "per-set mean difference iris",
+   "ok": true,
+   "detail": "-0.0169080617"
+  },
+  {
+   "name": "per-set mean difference pima",
+   "ok": true,
+   "detail": "0.0000000000"
+  },
+  {
+   "name": "per-set mean difference soybean",
+   "ok": true,
+   "detail": "0.0159943101"
+  },
+  {
+   "name": "per-set mean difference vehicle",
+   "ok": true,
+   "detail": "0.0150752105"
+  },
+  {
+   "name": "per-set mean difference wine",
+   "ok": true,
+   "detail": "0.0017924650"
+  },
+  {
+   "name": "per-set keys match",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant matches",
+   "ok": true,
+   "detail": "recomputed 87, reported 87"
+  },
+  {
+   "name": "mechanism_objective_lower matches",
+   "ok": true,
+   "detail": "recomputed 87, reported 87"
+  },
+  {
+   "name": "units matches",
+   "ok": true,
+   "detail": "recomputed 160, reported 160"
+  },
+  {
+   "name": "mechanism_pass matches",
+   "ok": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "verdict matches",
+   "ok": true,
+   "detail": "recomputed tie, reported tie"
+  },
+  {
+   "name": "95% bootstrap interval within 0.002 (independent resampling stream)",
+   "ok": true,
+   "detail": "recomputed -0.00064 to 0.00607"
+  },
+  {
+   "name": "discordant pairs at or above floor 30",
+   "ok": true,
+   "detail": "87 of 160"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap units 0 and 1",
+   "rejected": true
+  },
+  {
+   "name": "score change: best NMI of unit 5 plus 0.05",
+   "rejected": true
+  },
+  {
+   "name": "membership change: unit 3 seed replaced by development seed 3",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop last unit",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap arms on unit 11 where objectives differ",
+   "rejected": true
+  },
+  {
+   "name": "label flip: dataset of unit 0 relabelled iris",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.002711631248226456,
+  "ci95": [
+   -0.0006402642304893076,
+   0.006069558610018852
+  ],
+  "per_set": {
+   "balance": 0.0022503313364056186,
+   "breast_cancer": -0.006985161354159228,
+   "car": 0.01047395608749974,
+   "iris": -0.016908061694776093,
+   "pima": 0.0,
+   "soybean": 0.015994310093306957,
+   "vehicle": 0.015075210544682837,
+   "wine": 0.0017924649728518177
+  },
+  "discordant": 87,
+  "mechanism_objective_lower": 87,
+  "units": 160,
+  "verdict": "tie"
+ }
+}

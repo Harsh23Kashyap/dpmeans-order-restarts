@@ -1,0 +1,25 @@
+{
+ "ran": true,
+ "command": "mkdir -p results/extension-a1 && cd ../../toolkit && python3 -m prt heavy -- <package>/.venv/bin/python <package>/scripts/launch.py <package>/results/extension-a1/receipt.json.gz -- <package>/.venv/bin/python <package>/scripts/run_extension.py <package>/results/extension-a1; then .venv/bin/python scripts/launch.py results/extension-a1/analysis-receipt.json.gz -- .venv/bin/python scripts/analyze_extension.py results/extension-a1/extension.json > results/extension-a1/analysis.json",
+ "started": "2026-12-02T04:48:54+0530",
+ "finished": "2026-12-02T04:50:45+0530",
+ "exit_code": 0,
+ "amendment": "AMENDMENT-1.md",
+ "failed_attempts": [
+  {
+   "dir": "results/extension",
+   "receipt": "results/extension/receipt.json.gz",
+   "exit_code": 1,
+   "cause": "FileNotFoundError: output directory missing for progress.jsonl"
+  }
+ ],
+ "outputs": [
+  "results/extension-a1/extension.json",
+  "results/extension-a1/progress.jsonl",
+  "results/extension-a1/analysis.json",
+  "results/extension-a1/receipt.json.gz",
+  "results/extension-a1/analysis-receipt.json.gz",
+  "results/extension-a1/stderr.log"
+ ],
+ "receipts": 3
+}

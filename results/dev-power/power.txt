@@ -1,0 +1,9 @@
+units 80 mean diff -0.0006 sd 0.0289
+objective strictly lower in 37 of 80; never higher: True
+nonzero NMI diffs 37 of 80
+per-set mean diff {'wine': np.float64(-0.0018), 'iris': np.float64(-0.0158), 'pima': np.float64(0.0), 'soybean': np.float64(-0.0027), 'car': np.float64(0.0052), 'balance': np.float64(0.0199), 'breast_cancer': np.float64(-0.0076), 'vehicle': np.float64(-0.0018)}
+sd of per-set means 0.0103
+N=10 per set: unit SE 0.0032, MDE(2.8*SE) 0.0090; half-width 95% 0.0063
+N=20 per set: unit SE 0.0023, MDE(2.8*SE) 0.0064; half-width 95% 0.0045
+N=30 per set: unit SE 0.0019, MDE(2.8*SE) 0.0052; half-width 95% 0.0037
+N=50 per set: unit SE 0.0014, MDE(2.8*SE) 0.0040; half-width 95% 0.0028

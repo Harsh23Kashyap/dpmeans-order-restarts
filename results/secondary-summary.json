@@ -1,0 +1,83 @@
+{
+ "source": "results/extension-a1/extension.json",
+ "per_set": {
+  "wine": {
+   "units": 20,
+   "dp_best10_nmi": 0.4219,
+   "dp_single_nmi": 0.4202,
+   "km_one_init_nmi": 0.4368,
+   "km_best10_nmi": 0.4386,
+   "dp_best10_clusters": 3.45,
+   "dp_single_clusters": 3.45
+  },
+  "iris": {
+   "units": 20,
+   "dp_best10_nmi": 0.7453,
+   "dp_single_nmi": 0.7622,
+   "km_one_init_nmi": 0.7645,
+   "km_best10_nmi": 0.7634,
+   "dp_best10_clusters": 3.3,
+   "dp_single_clusters": 3.05
+  },
+  "pima": {
+   "units": 20,
+   "dp_best10_nmi": 0.0182,
+   "dp_single_nmi": 0.0182,
+   "km_one_init_nmi": 0.0289,
+   "km_best10_nmi": 0.0293,
+   "dp_best10_clusters": 3.2,
+   "dp_single_clusters": 3.2
+  },
+  "soybean": {
+   "units": 20,
+   "dp_best10_nmi": 0.7844,
+   "dp_single_nmi": 0.7684,
+   "km_one_init_nmi": 0.7687,
+   "km_best10_nmi": 0.7328,
+   "dp_best10_clusters": 3.6,
+   "dp_single_clusters": 4
+  },
+  "car": {
+   "units": 20,
+   "dp_best10_nmi": 0.0819,
+   "dp_single_nmi": 0.0714,
+   "km_one_init_nmi": 0.0619,
+   "km_best10_nmi": 0.0586,
+   "dp_best10_clusters": 6.7,
+   "dp_single_clusters": 5.6
+  },
+  "balance": {
+   "units": 20,
+   "dp_best10_nmi": 0.1718,
+   "dp_single_nmi": 0.1696,
+   "km_one_init_nmi": 0.1284,
+   "km_best10_nmi": 0.1048,
+   "dp_best10_clusters": 5.1,
+   "dp_single_clusters": 4.8
+  },
+  "breast_cancer": {
+   "units": 20,
+   "dp_best10_nmi": 0.066,
+   "dp_single_nmi": 0.073,
+   "km_one_init_nmi": 0.0193,
+   "km_best10_nmi": 0.0033,
+   "dp_best10_clusters": 3.75,
+   "dp_single_clusters": 3.35
+  },
+  "vehicle": {
+   "units": 20,
+   "dp_best10_nmi": 0.1923,
+   "dp_single_nmi": 0.1773,
+   "km_one_init_nmi": 0.1939,
+   "km_best10_nmi": 0.1933,
+   "dp_best10_clusters": 4,
+   "dp_single_clusters": 4
+  }
+ },
+ "sets": 8,
+ "dp_single_at_or_above_km_one_init_sets": 3,
+ "dp_best10_at_or_above_km_best10_sets": 4,
+ "dp_best10_nmi_mean_of_sets": 0.3102,
+ "dp_single_nmi_mean_of_sets": 0.3075,
+ "max_passes_used": 43
+}

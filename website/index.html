@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>DP-means point-order restarts: a repeat of Table 1 and one extension</title>
+  <meta name="description" content="Does keeping the lowest-objective DP-means run out of 10 point orders change NMI on 8 UCI sets? A repeat and extension of Kulis and Jordan.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p>DP-means and point order, an independent study</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="lead" aria-labelledby="q">
+        <div class="lead-text">
+          <h1 id="q">Does DP-means find better clusters if you try 10 point orders and keep the lowest objective?</h1>
+          <h2 class="h-small">What the paper showed</h2>
+          <p>Kulis and Jordan derived DP-means, a k-means-style algorithm that opens a new cluster whenever a point sits farther than a threshold lambda from every center. Their text reports higher NMI than k-means on 5 of 8 UCI sets in Table 1, with one point order per run. They note the result depends on the order points are visited.</p>
+          <h2 class="h-small">What we found: 10 point orders against 1, on 8 UCI sets with raw features</h2>
+          <p data-claim="C1"></p>
+          <p class="label">Actual local execution</p>
+          <h2 class="h-small">The control: one point order, the paper's procedure</h2>
+          <p data-claim="C2"></p>
+          <p><a class="action" href="#inspect">Inspect one saved split</a></p>
+        </div>
+        <figure class="strip-figure" aria-labelledby="strip-cap">
+          <figcaption id="strip-cap">Best-of-10 minus single-order NMI, mean of 20 splits per set. The shaded band is the preregistered tie margin. Select a row to inspect that set.</figcaption>
+          <div class="scroll-region" role="region" aria-label="Paired-difference chart" tabindex="0">
+            <svg id="strip" role="img" aria-labelledby="strip-cap" viewBox="0 0 520 352"></svg>
+          </div>
+          <p class="note" id="strip-note"></p>
+        </figure>
+      </section>
+
+      <section id="inspect" class="inspect" aria-labelledby="inspect-h">
+        <h2 id="inspect-h">Inspect one saved split: single order against best of 10</h2>
+        <p class="muted">Each split is one unit of the sealed run: a random clustering split of one UCI set, raw features, lambda from the farthest-first rule. Values are read from the validated run output.</p>
+        <div class="controls">
+          <label>UCI set <select id="set-pick"></select></label>
+          <label>Split seed <select id="seed-pick"></select></label>
+          <button id="play" type="button">Step through splits</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="muted" aria-live="polite">paused</span>
+        </div>
+        <div class="scroll-region" role="region" aria-label="Evidence for the selected split" tabindex="0">
+          <table class="evidence">
+            <caption id="unit-cap"></caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Single order</th><th scope="col">Best of 10 orders</th></tr></thead>
+            <tbody id="unit-rows">
+              <tr><th scope="row">NMI against class labels</th><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><th scope="row">DP-means objective</th><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><th scope="row">Clusters found</th><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="result" aria-live="polite"></p>
+        <p id="compare"></p>
+        <p><button id="export" type="button">Export this split as JSON</button></p>
+        <p class="muted">The file carries the package version, the data sha256 and the claim ids it supports. tools/check_export.py checks it against the shipped data.</p>
+      </section>
+
+      <section class="details" aria-label="Paper, repeat, extension and evidence">
+        <details>
+          <summary>The paper: what it set out to do and its method</summary>
+          <div class="body">
+            <p>The paper asks whether Bayesian nonparametric models can give hard clustering algorithms as simple as k-means. Taking the variance of a Dirichlet process Gaussian mixture toward zero turns the Gibbs sampler into DP-means: visit each point, assign it to the nearest center unless its squared distance to every center exceeds lambda, in which case it starts a new cluster; then recompute the centers and repeat. The algorithm lowers a k-means objective plus lambda for each cluster until it converges.</p>
+            <p>The evaluation in Table 1 compares NMI against class labels for k-means, DP-means and a Gibbs sampler on 8 UCI sets, averaged over 10 runs, with lambda set by a farthest-first heuristic.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our repeat of Table 1, on 20 unseen splits per set</summary>
+          <div class="body">
+            <p data-claim="C5"></p>
+            <p>The paper does not state feature scaling, categorical encoding, the NMI variant or the split draws. We chose raw features after a development run with z-scored features fell outside our preregistered tolerance, so the repeat is close in method but not in every setting. Label: actual local execution.</p>
+            <p>Not repeated: the Gibbs sampler column and the Figure 2 synthetic run.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our extension: point-order restarts, raw features, farthest-first lambda</summary>
+          <div class="body">
+            <p data-claim="C1"></p>
+            <p data-claim="C3"></p>
+            <p data-claim="C4"></p>
+          </div>
+        </details>
+        <details>
+          <summary>Methods and limits of the extension</summary>
+          <div class="body">
+            <p>Each unit runs DP-means once with a random point order (the control) and 10 times with fresh orders, keeping the run with the lowest objective. Both arms use the same split and the same lambda. The primary outcome is the mean over the 8 sets of the per-set mean paired NMI difference, with a bootstrap interval and a tie margin fixed before the run.</p>
+            <ul>
+              <li>Only 8 small UCI sets, one lambda rule and raw features. Other lambda rules and scaled features were not tested.</li>
+              <li>The interval covers split-to-split variation within these 8 sets, not other data.</li>
+              <li>The raw-feature choice was made after seeing development results.</li>
+              <li>No literature search for prior work on order restarts was done.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence: rerun, validation and what failed</summary>
+          <div class="body">
+            <p data-claim="C6"></p>
+            <p class="label">Clean rerun</p>
+            <p data-claim="C7"></p>
+            <p class="label">Separately implemented local validation</p>
+            <p data-claim="C8"></p>
+            <p data-claim="C9"></p>
+            <p class="label">Unrun</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <div class="body">
+            <ul>
+              <li>Kulis and Jordan, "Revisiting k-means: New Algorithms via Bayesian Nonparametrics", ICML 2012, <a href="https://arxiv.org/abs/1111.0352">arXiv 1111.0352</a>.</li>
+              <li>UCI Machine Learning Repository: Wine, Iris, Soybean (Small), Car Evaluation, Balance Scale, Breast Cancer and Statlog Vehicle Silhouettes, CC BY 4.0.</li>
+              <li>Pima Indians Diabetes, <a href="https://www.openml.org/d/37">OpenML</a>, listed as public.</li>
+              <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Revisiting k-means: New Algorithms via Bayesian Nonparametrics" (Kulis and Jordan, ICML 2012); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

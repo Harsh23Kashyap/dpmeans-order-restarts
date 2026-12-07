@@ -1,0 +1,6 @@
+# Structural numbers: publication year, arXiv identifier, licence version
+2012
+1111.0352
+4.0
+# Confidence level of the interval named in claim C1 text
+95

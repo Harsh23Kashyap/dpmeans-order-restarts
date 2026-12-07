@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["dpmeans-order-prefs"],
+  "steps": [
+    {"name": "choose Soybean", "actions": [{"select": ["#set-pick", "soybean"]}], "expect": [{"text": ["#compare", "Soybean over its 20 splits: \\+0\\.0160"]}]},
+    {"name": "choose split 105", "actions": [{"select": ["#seed-pick", "105"]}], "expect": [{"text": ["#unit-cap", "split seed 105"]}]},
+    {"name": "open the paper", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] .body p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "^paused$"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 6
+}

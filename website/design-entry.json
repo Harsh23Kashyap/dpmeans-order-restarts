@@ -1,0 +1,9 @@
+{
+ "slug": "dpmeans-order-restarts",
+ "institution": "Boston University",
+ "area": "machine learning: DP-means clustering and point-order restarts",
+ "accent": "#b8091b",
+ "type_pairing": "Iowan Old Style headings and text / Gill Sans labels and controls / Menlo NMI figures",
+ "archetype": "results-table split: question and the paper's Table 1 claim beside a per-set paired-difference strip with a shaded tie band",
+ "signature": "eight-row paired-difference strip: one dot per UCI set for best-of-10 minus single-order NMI, drawn against a plus or minus 0.01 tie band"
+}

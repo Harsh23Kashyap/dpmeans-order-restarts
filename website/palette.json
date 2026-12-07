@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {"name": "light body text", "fg": "#1d2226", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light muted text", "fg": "#4a535a", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light accent text and links", "fg": "#b8091b", "bg": "#f7f5ef", "kind": "text"},
+  {"name": "light text on panel", "fg": "#1d2226", "bg": "#ebe8df", "kind": "text"},
+  {"name": "light muted on panel", "fg": "#4a535a", "bg": "#ebe8df", "kind": "text"},
+  {"name": "light button text", "fg": "#ffffff", "bg": "#b8091b", "kind": "text"},
+  {"name": "light chart axis and dots", "fg": "#6b757c", "bg": "#f7f5ef", "kind": "ui"},
+  {"name": "light control border", "fg": "#6b757c", "bg": "#ffffff", "kind": "ui"},
+  {"name": "dark body text", "fg": "#e8e6e0", "bg": "#14191c", "kind": "text"},
+  {"name": "dark muted text", "fg": "#a9b1b6", "bg": "#14191c", "kind": "text"},
+  {"name": "dark accent text and links", "fg": "#f08a8f", "bg": "#14191c", "kind": "text"},
+  {"name": "dark text on panel", "fg": "#e8e6e0", "bg": "#1f262a", "kind": "text"},
+  {"name": "dark muted on panel", "fg": "#a9b1b6", "bg": "#1f262a", "kind": "text"},
+  {"name": "dark button text", "fg": "#0e1214", "bg": "#f08a8f", "kind": "text"},
+  {"name": "dark chart axis and dots", "fg": "#87929a", "bg": "#14191c", "kind": "ui"},
+  {"name": "dark control border", "fg": "#87929a", "bg": "#1f262a", "kind": "ui"}
+ ]
+}

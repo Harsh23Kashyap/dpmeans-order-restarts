@@ -1,0 +1,67 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked .venv from environment/uv.lock (Python 3.12.13, numpy 2.2.6, scikit-learn 1.6.1), no new environment build; python -B with PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, UV_NO_CACHE=1, PIP_NO_CACHE_DIR=1; new output directory results/rerun-1; dataset files read from the shared input cache as in the original run",
+ "started": "2026-12-02T04:52:12+0530",
+ "finished": "2026-12-02T04:54:12+0530",
+ "commands": [
+  "mkdir -p <package>/results/rerun-1",
+  "cd <root>/toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 UV_NO_CACHE=1 PIP_NO_CACHE_DIR=1 python3 -m prt heavy -- <package>/.venv/bin/python -B <package>/scripts/launch.py <package>/results/rerun-1/receipt.json.gz -- <package>/.venv/bin/python -B <package>/scripts/run_extension.py <package>/results/rerun-1",
+  "<package>/.venv/bin/python -B <package>/scripts/launch.py <package>/results/rerun-1/analysis-receipt.json.gz -- <package>/.venv/bin/python -B <package>/scripts/analyze_extension.py <package>/results/rerun-1/extension.json > <package>/results/rerun-1/analysis.json",
+  "<package>/.venv/bin/python -B <package>/validate/validate_extension.py <package>/results/rerun-1 <package>/results/rerun-1/validation.json"
+ ],
+ "methods_rerun": [
+  "DP-means best of 10 orders",
+  "DP-means single order (control)",
+  "k-means one init",
+  "k-means best of 10 inits"
+ ],
+ "original": {
+  "results/extension-a1/extension.json": "c95c558951e08e4b429194afb88a02c4f3f0ae2b40c26fb0103cdbab928b8c44",
+  "results/extension-a1/analysis.json": "139b202ad9ad9ef27d245bdd183e6f441d1bfe03694c85025e0aa3bd942286fe"
+ },
+ "rerun": {
+  "results/rerun-1/extension.json": "c95c558951e08e4b429194afb88a02c4f3f0ae2b40c26fb0103cdbab928b8c44",
+  "results/rerun-1/analysis.json": "139b202ad9ad9ef27d245bdd183e6f441d1bfe03694c85025e0aa3bd942286fe"
+ },
+ "compared": [
+  "units[*].dataset",
+  "units[*].seed",
+  "units[*].lambda",
+  "units[*].best.nmi",
+  "units[*].best.single_nmi",
+  "units[*].km1_nmi",
+  "units[*].km10_nmi",
+  "units[*].best.k",
+  "units[*].best.single_k",
+  "units[*].best.iterations",
+  "units[*].best.objective",
+  "units[*].best.single_objective",
+  "analysis.estimate",
+  "analysis.ci95",
+  "analysis.per_set",
+  "analysis.discordant",
+  "analysis.mechanism_objective_lower",
+  "analysis.mechanism_pass",
+  "analysis.units",
+  "analysis.verdict"
+ ],
+ "excluded_fields": [
+  "timings",
+  "receipt stdout and stderr",
+  "stderr.log (960 sklearn RuntimeWarning lines in both runs)"
+ ],
+ "tolerances": {
+  "unit NMI": 1e-09,
+  "primary estimate": "exact",
+  "other unit fields and analysis fields": "exact"
+ },
+ "result": {
+  "units": 160,
+  "nmi_values_compared": 640,
+  "max_abs_nmi_difference": 0.0,
+  "extension_json_byte_identical": true,
+  "rerun_validation_passed": true
+ },
+ "matched": true,
+ "differences": []
+}
