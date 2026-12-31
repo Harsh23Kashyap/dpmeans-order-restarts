@@ -1,5 +1,7 @@
 # DP-means point-order restarts: an independent study
 
+[Study website](https://harsh23kashyap.github.io/dpmeans-order-restarts/)
+
 This project reimplements DP-means from Kulis and Jordan, "Revisiting k-means: New Algorithms via Bayesian Nonparametrics" (ICML 2012, arXiv 1111.0352v2), repeats the paper's Table 1 setup on 8 UCI sets, and tests one preregistered extension.
 
 ## Question
