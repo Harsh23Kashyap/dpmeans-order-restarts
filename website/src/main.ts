@@ -82,6 +82,27 @@ function drawStrip(): void {
     g.addEventListener("click", () => select(s, unitsOf(s)[0].seed, true));
     svg.append(g);
   });
+  $("#phone-strip").replaceChildren(...order.map((set) => {
+    const value = data.analysis.per_set[set];
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.set = set;
+    const name = document.createElement("span");
+    name.textContent = NAMES[set];
+    const result = document.createElement("span");
+    result.textContent = signed(value);
+    const track = document.createElement("span");
+    track.className = "nmi-track";
+    track.setAttribute("aria-hidden", "true");
+    track.style.setProperty("--band-start", `${100 * (-TIE - lo) / (hi - lo)}%`);
+    track.style.setProperty("--band-end", `${100 * (TIE - lo) / (hi - lo)}%`);
+    track.style.setProperty("--position", `${Math.min(100, Math.max(0, 100 * (value - lo) / (hi - lo)))}%`);
+    button.append(name, result, track);
+    button.addEventListener("click", () => select(set, unitsOf(set)[0].seed, true));
+    item.append(button);
+    return item;
+  }));
   $("#strip-note").textContent = `Top row: overall mean ${signed(data.analysis.estimate)} with its 95% interval ${signed(c0)} to ${signed(c1)}.`;
 }
 
@@ -109,6 +130,9 @@ function renderUnit(): void {
     : `${NAMES[u.set]}, split ${u.seed}: best of 10 minus single order is ${signed(diff)} NMI${Math.abs(diff) <= TIE ? ", inside the tie margin" : ""}; objective ${lower ? "lower" : "not lower"}.`;
   const setMean = data.analysis.per_set[u.set];
   $("#compare").textContent = `Mean change for ${NAMES[u.set]} over its 20 splits: ${signed(setMean)}. One-init k-means on this split scored ${fmt(u.km1_nmi)} NMI.`;
+  document.querySelectorAll<HTMLButtonElement>("#phone-strip button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.set === u.set));
+  });
   document.querySelectorAll("#strip .row").forEach((g) => g.classList.toggle("on", g.getAttribute("data-set") === u.set));
 }
 

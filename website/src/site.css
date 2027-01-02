@@ -77,3 +77,40 @@ details ul { max-width: 68ch; padding-left: 1.25rem; }
 
 footer { padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--hair); color: var(--muted); font-family: var(--sans); font-size: 0.95rem; }
 footer p { margin: 0 0 0.25rem; }
+
+#phone-strip { display: none; }
+
+@media (max-width: 40rem) {
+  #strip-region { display: none; }
+  #phone-strip { display: grid; gap: 0.375rem; list-style: none; padding: 0; margin: 0; }
+  #phone-strip button {
+    width: 100%;
+    min-height: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem;
+    text-align: start;
+    padding: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  #phone-strip .nmi-track {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 0.5rem;
+    background:
+      linear-gradient(to right, transparent 49%, var(--line) 49% 51%, transparent 51%),
+      linear-gradient(to right, transparent var(--band-start), var(--band) var(--band-start) var(--band-end), transparent var(--band-end));
+    border-block-end: 1px solid var(--line);
+  }
+  #phone-strip .nmi-track::after {
+    content: "";
+    position: absolute;
+    left: var(--position);
+    top: 0;
+    transform: translateX(-50%);
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
